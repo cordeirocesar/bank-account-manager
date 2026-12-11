@@ -1,15 +1,18 @@
 package com.bank;
 
+import java.math.BigDecimal;
+
 public class BankAccount {
 
     private String accountNumber;
     private String accountHolder;
-    private double balance;
+    private BigDecimal balance;
 
 
     public BankAccount(String accountNumber, String accountHolder) {
         this.accountNumber = accountNumber;
         this.accountHolder = accountHolder;
+        this.balance = BigDecimal.ZERO;
     }
 
     public String getAccountNumber() {
@@ -20,27 +23,27 @@ public class BankAccount {
         return accountHolder;
     }
 
-    public double getBalance() {
+    public BigDecimal getBalance() {
         return balance;
     }
 
-    public void deposit(double amount) {
-        if (amount <= 0) {
+    public void deposit(BigDecimal amount) {
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Amount must be greater than 0.");
         }
 
-        this.balance += amount;
+        this.balance = this.balance.add(amount);
     }
 
-    public void withdraw(double amount) throws InsufficientFundsException {
-        if (amount <= 0) {
+    public void withdraw(BigDecimal amount) throws InsufficientFundsException {
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Amount must be greater than 0.");
         }
-        if (amount > balance) {
+        if (amount.compareTo(balance) > 0) {
             throw new InsufficientFundsException("Insufficient account balance.");
         }
 
-        this.balance -= amount;
+        this.balance = this.balance.subtract(amount);
 
     }
 }

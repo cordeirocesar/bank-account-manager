@@ -1,6 +1,9 @@
 package com.bank;
 
 import org.junit.jupiter.api.Test;
+
+import java.math.BigDecimal;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BankAccountTest {
@@ -12,10 +15,10 @@ public class BankAccountTest {
         BankAccount account = new BankAccount("78945", "Diego Armando Maradona");
 
         // Act
-        account.deposit(100);
+        account.deposit(new BigDecimal("100"));
 
         //Assert
-        assertEquals(100,account.getBalance());
+        assertEquals(0, new BigDecimal("100").compareTo(account.getBalance()));
     }
 
     @Test
@@ -25,7 +28,7 @@ public class BankAccountTest {
 
         // Act & Assert
         assertThrows(IllegalArgumentException.class, () -> {
-            account.deposit(-50);
+            account.deposit(new BigDecimal("-50"));
         });
     }
 
@@ -36,7 +39,7 @@ public class BankAccountTest {
 
         // Act & Assert
         assertThrows(InsufficientFundsException.class, () -> {
-            account.withdraw(100);
+            account.withdraw(new BigDecimal("100"));
         });
     }
 
@@ -46,11 +49,11 @@ public class BankAccountTest {
         BankAccount account = new BankAccount("78945", "Diego Armando Maradona");
 
         // Act
-        account.deposit(100);
-        account.withdraw(40);
+        account.deposit(new BigDecimal("100"));
+        account.withdraw(new BigDecimal("40"));
 
         // Assert
-        assertEquals(60.0, account.getBalance());
+        assertEquals(0, new BigDecimal("60").compareTo(account.getBalance()));
     }
 
     @Test
@@ -61,7 +64,7 @@ public class BankAccountTest {
 
         // Act & Assert
         assertThrows(IllegalArgumentException.class, () -> {
-            account.withdraw(-50);
+            account.withdraw(new BigDecimal("-50"));
         });
     }
 
@@ -73,7 +76,7 @@ public class BankAccountTest {
 
         // Act & Assert
         assertThrows(IllegalArgumentException.class, () -> {
-            account.withdraw(0);
+            account.withdraw(new BigDecimal("0"));
         });
     }
 
@@ -84,12 +87,12 @@ public class BankAccountTest {
         BankAccount account = new BankAccount("78945", "Diego Armando Maradona");
 
         // Act
-        account.deposit(200);
-        account.withdraw(50);
-        account.deposit(100);
-        account.withdraw(30);
+        account.deposit(new BigDecimal("200"));
+        account.withdraw(new BigDecimal("50"));
+        account.deposit(new BigDecimal("100"));
+        account.withdraw(new BigDecimal("30"));
 
         // Assert
-        assertEquals(220.0, account.getBalance());
+        assertEquals(0, new BigDecimal("220").compareTo(account.getBalance()));
     }
 }
